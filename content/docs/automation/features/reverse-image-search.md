@@ -1,6 +1,6 @@
 ---
 title: "Reverse image search"
-stoplightId: "rjbz0d5tk0mx9"
+
 ---
 
 ## How does reverse image search work

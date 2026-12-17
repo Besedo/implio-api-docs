@@ -1,6 +1,6 @@
 ---
 title: "List view"
-stoplightId: "xgbpgxk30t8jh"
+
 ---
 
 ## List View

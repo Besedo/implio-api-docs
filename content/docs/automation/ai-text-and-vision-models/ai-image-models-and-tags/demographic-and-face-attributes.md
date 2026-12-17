@@ -1,6 +1,6 @@
 ---
 title: "Demographic & Face Attributes"
-stoplightId: "tyj2lmi1lxp08"
+
 ---
 
 # Demographic & Face Attributes

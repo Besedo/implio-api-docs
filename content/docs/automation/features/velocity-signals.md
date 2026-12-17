@@ -1,6 +1,6 @@
 ---
 title: "Velocity signals"
-stoplightId: "llc37tywe9u7n"
+
 ---
 
 # Velocity-signals

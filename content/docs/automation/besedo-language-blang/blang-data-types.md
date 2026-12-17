@@ -1,6 +1,6 @@
 ---
 title: "BLANG data types"
-stoplightId: "bedetgg41jocd"
+
 ---
 
 # BLAG data types

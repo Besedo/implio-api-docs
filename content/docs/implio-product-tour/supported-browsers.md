@@ -1,6 +1,6 @@
 ---
 title: "Supported browsers"
-stoplightId: "8we0sgcg6m2u4"
+
 ---
 
 ## Supported browsers

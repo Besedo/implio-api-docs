@@ -1,6 +1,6 @@
 ---
 title: "Create and manage lists"
-stoplightId: "iksvx6adds251"
+
 ---
 
 ## How to Create and Manage Lists

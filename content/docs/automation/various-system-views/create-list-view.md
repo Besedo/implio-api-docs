@@ -1,6 +1,6 @@
 ---
 title: "Create list view"
-stoplightId: "q26x2gvpf7lgf"
+
 ---
 
 ## Create List View

@@ -1,6 +1,6 @@
 ---
 title: "Create rule (basic)"
-stoplightId: "fhyc975e262nu"
+
 ---
 
 ## Create Rule (Basic mode)

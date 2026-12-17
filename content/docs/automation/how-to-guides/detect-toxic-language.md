@@ -1,6 +1,6 @@
 ---
 title: "Detect toxic language"
-stoplightId: "9k0sowk4tf3wa"
+
 ---
 
 ## How to detect toxic language using Text Vision

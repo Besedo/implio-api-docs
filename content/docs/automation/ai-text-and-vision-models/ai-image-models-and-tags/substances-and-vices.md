@@ -1,6 +1,6 @@
 ---
 title: "Substances & Vices"
-stoplightId: "3tonq9eza9qbr"
+
 ---
 
 # Substances & Vices

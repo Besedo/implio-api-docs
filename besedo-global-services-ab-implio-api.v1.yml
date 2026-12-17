@@ -1,6 +1,4 @@
 openapi: 3.1.0
-x-stoplight:
-  id: 7wi2c04qkxv7l
 info:
   title: Implio API
   summary: Moderate items Implio API
@@ -10,7 +8,7 @@ info:
     url: 'https://besedo.com/contact-us/'
     name: Besedo
   license:
-    name: Besedo copyright 2015-2022
+    name: Besedo Global Services AB Copyright 2015-2026
     url: 'https://besedo.com'
 servers:
   - url: 'https://api.implio.com'

@@ -1,6 +1,6 @@
 ---
 title: "Key concepts"
-stoplightId: "erzzwanzaia3e"
+
 ---
 
 ## Key Concepts

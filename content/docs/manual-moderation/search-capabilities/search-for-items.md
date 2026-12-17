@@ -1,6 +1,6 @@
 ---
 title: "Search for items"
-stoplightId: "wihkgiv7z5w5u"
+
 ---
 
  ## How to search for items

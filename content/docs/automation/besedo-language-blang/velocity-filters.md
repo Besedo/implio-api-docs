@@ -1,6 +1,6 @@
 ---
 title: "Velocity filters"
-stoplightId: "kjo6or6n5x5bi"
+
 ---
 
 ## Velocity filters

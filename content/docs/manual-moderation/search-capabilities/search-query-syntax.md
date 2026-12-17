@@ -1,6 +1,6 @@
 ---
 title: "Search query syntax"
-stoplightId: "n2b9hso5xjpr1"
+
 ---
 
 ## Search-query-syntax

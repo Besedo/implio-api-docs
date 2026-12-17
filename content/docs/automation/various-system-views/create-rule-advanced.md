@@ -1,6 +1,6 @@
 ---
 title: "Create rule (advanced)"
-stoplightId: "zkczw6ntr88ue"
+
 ---
 
 ## Create Rule (Advanced mode)

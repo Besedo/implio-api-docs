@@ -1,6 +1,6 @@
 ---
 title: "Queues and manual moderation"
-stoplightId: "sf2dama4oaqh6"
+
 ---
 
 ## How do manual moderation queues work

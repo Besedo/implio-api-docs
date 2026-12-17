@@ -1,6 +1,6 @@
 ---
 title: "Link Implio to 3rd control panels"
-stoplightId: "qelj7chb2z7wx"
+
 ---
 
 ##  Can I link Implio Items to My Control Panel

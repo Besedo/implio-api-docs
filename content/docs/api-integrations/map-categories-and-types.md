@@ -1,6 +1,6 @@
 ---
 title: "Map categories and types"
-stoplightId: "tq7gr6dszs383"
+
 ---
 
 ## How to map Categories and Types

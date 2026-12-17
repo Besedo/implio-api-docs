@@ -1,6 +1,6 @@
 ---
 title: "Map refusal reasons"
-stoplightId: "mn2dbmy7ztvpk"
+
 ---
 
 ## Refusal reasons: default and customer specific

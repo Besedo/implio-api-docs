@@ -1,6 +1,6 @@
 ---
 title: "Invite team members"
-stoplightId: "4vj6deusgqvxb"
+
 ---
 
 ## How to invite more team_members

@@ -1,6 +1,6 @@
 ---
 title: "Violence, Weapons & Extremism"
-stoplightId: "5jb78uwrgkjeg"
+
 ---
 
 # Violence, Weapons & Extremism

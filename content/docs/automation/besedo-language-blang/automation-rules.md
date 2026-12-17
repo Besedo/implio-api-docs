@@ -1,6 +1,6 @@
 ---
 title: "Automation rules"
-stoplightId: "x92dd17ysz7lq"
+
 ---
 
 ##  How to write automation rules using BLANG

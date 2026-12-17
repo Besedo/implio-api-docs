@@ -1,6 +1,6 @@
 ---
 title: "Nudity & Vulgarity"
-stoplightId: "m3q1hrcxd73iu"
+
 ---
 
 # Nudity & Vulgarity

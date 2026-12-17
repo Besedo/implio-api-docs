@@ -1,6 +1,6 @@
 ---
 title: "Timestamps"
-stoplightId: "3cy36cmacaqny"
+
 ---
 
 ## Timestamps

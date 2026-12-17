@@ -1,6 +1,6 @@
 ---
 title: "Change an item or its decision after moderation"
-stoplightId: "r96e0usqmbye1"
+
 ---
 
 ## How do I change an item or its decision after it has been moderated

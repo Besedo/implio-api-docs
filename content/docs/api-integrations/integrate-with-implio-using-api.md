@@ -1,6 +1,6 @@
 ---
 title: "Integrate with Implio using API"
-stoplightId: "4etkbo2s24fq7"
+
 ---
 
 ## How to integrate with Implio using the API key

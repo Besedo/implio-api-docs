@@ -1,6 +1,6 @@
 ---
 title: "Rules view"
-stoplightId: "gk2k9vdj4wm7q"
+
 ---
 
 ## Rules View

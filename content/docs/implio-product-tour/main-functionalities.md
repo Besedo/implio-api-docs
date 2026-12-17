@@ -1,6 +1,6 @@
 ---
 title: "Main functionalities"
-stoplightId: "spqaxslo2u67x"
+
 ---
 
 ## Main Functionalities of Implio

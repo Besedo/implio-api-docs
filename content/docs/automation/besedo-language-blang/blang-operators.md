@@ -1,6 +1,6 @@
 ---
 title: "BLANG operators"
-stoplightId: "9o9xvrtmld9i8"
+
 ---
 
 # BLAG operators

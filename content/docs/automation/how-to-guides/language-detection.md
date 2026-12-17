@@ -1,6 +1,6 @@
 ---
 title: "Language detection"
-stoplightId: "h9sg37uyg1ewh"
+
 ---
 
 ## How to check the language in which users write

@@ -1,6 +1,6 @@
 ---
 title: "Item revisions handling"
-stoplightId: "gncj6aimpwitd"
+
 ---
 
 # How are item revisions handled

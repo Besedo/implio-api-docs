@@ -1,6 +1,6 @@
 ---
 title: "Automation rules match the right content"
-stoplightId: "n7w0eiasys9qx"
+
 ---
 
 ## How to verify that my automation rules match the right content

@@ -1,6 +1,6 @@
 ---
 title: "Format the CSV file"
-stoplightId: "u0970fobvm0jw"
+
 ---
 
 ## How to format the CSV file when importing data

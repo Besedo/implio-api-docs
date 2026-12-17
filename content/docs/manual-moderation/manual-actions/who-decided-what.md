@@ -1,6 +1,6 @@
 ---
 title: "Who decided what"
-stoplightId: "1r4onocjonsth"
+
 ---
 
 ## How to see who took what decision

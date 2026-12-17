@@ -1,6 +1,6 @@
 ---
-title: "Overview Tour"
-stoplightId: "jv31ziegqjul7"
+title: "Analytics overview"
+
 ---
 
 ## High-level overview

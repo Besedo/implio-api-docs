@@ -1,6 +1,6 @@
 ---
 title: "Configure user feedback"
-stoplightId: "a02s1xv19wkaj"
+
 ---
 
 ## How do I configure user feedback

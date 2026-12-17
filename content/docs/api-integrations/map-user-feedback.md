@@ -1,6 +1,6 @@
 ---
 title: "Map user feedback"
-stoplightId: "jn0plvot0zzde"
+
 ---
 
 ## How to map user feedback

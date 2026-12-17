@@ -1,6 +1,6 @@
 ---
 title: "Troubleshoot errors"
-stoplightId: "8plm2k67xqx0x"
+
 ---
 
 ## How to troubleshoot errors in requests

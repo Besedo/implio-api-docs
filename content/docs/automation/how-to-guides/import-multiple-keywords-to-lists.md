@@ -1,6 +1,6 @@
 ---
 title: "Import multiple keywords to lists"
-stoplightId: "vejay5djoc3fg"
+
 ---
 
 ## How to import multiple keywords to lists

@@ -1,6 +1,6 @@
 ---
 title: "Product tour"
-stoplightId: "36vjhockyyyip"
+
 ---
 
 ## Product tour

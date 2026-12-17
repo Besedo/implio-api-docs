@@ -1,6 +1,6 @@
 ---
 title: "Importing data to Implio"
-stoplightId: "vvj0585b1375b"
+
 ---
 
 ## How to import data in Implio

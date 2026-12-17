@@ -1,6 +1,6 @@
 ---
 title: "Password related topics"
-stoplightId: "geg6agv62v63t"
+
 ---
 
 ## How do I change my password?

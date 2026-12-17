@@ -1,6 +1,6 @@
 ---
 title: "Identify an item via API"
-stoplightId: "a20mtufvll4fj"
+
 ---
 
 ## How can I identify an item via the API

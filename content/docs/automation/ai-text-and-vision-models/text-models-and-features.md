@@ -1,6 +1,6 @@
 ---
 title: "Text models and features"
-stoplightId: "hw6latx1plti8"
+
 ---
 
 ## Text Vision (AI) models and features

@@ -1,6 +1,6 @@
 ---
 title: "Data send through API"
-stoplightId: "7uowt6nd5jwx2"
+
 ---
 
 ## What data can I send through API
@@ -13,7 +13,7 @@ For the JSON to pass the validation process by the API gateway, 3 properties are
 
 It’s recommended to send your data to Implio both when the content must be moderated for the first time or when changes to the content were made.
 
-***[Read more about the list of properties accepted by our API](/api/#ad-format)***
+***[Read more about the list of properties accepted by our API](/api/#models/ad)***
 
 ### JSON Format
 

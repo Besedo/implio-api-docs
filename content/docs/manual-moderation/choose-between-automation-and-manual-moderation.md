@@ -1,6 +1,6 @@
 ---
 title: "Choose between automation and manual moderation"
-stoplightId: "xf4mlhowwerka"
+
 ---
 
 # How to Choose Between Automation and Manual Moderation

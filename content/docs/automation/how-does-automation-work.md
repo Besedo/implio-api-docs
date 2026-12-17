@@ -1,6 +1,6 @@
 ---
 title: "How does automation work"
-stoplightId: "p1roazipb9nc5"
+
 ---
 
 ## How does automation work

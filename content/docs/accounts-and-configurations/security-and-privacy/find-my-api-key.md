@@ -1,6 +1,6 @@
 ---
 title: "Find my API key"
-stoplightId: "pxwpf9ca91h5s"
+
 ---
 
 ## Where can I find my API key

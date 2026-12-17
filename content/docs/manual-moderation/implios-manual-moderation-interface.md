@@ -1,6 +1,6 @@
 ---
 title: "Implios manual moderation interface"
-stoplightId: "71392fnffn6kk"
+
 ---
 
 ## What is displayed in Implios manual moderation interface

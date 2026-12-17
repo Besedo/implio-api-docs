@@ -1,6 +1,6 @@
 ---
 title: "Block user"
-stoplightId: "zie801wkbcfer"
+
 ---
 
 # Manual Moderation: Block-user

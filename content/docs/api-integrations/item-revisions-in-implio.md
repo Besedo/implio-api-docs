@@ -1,6 +1,6 @@
 ---
 title: "Item revisions in Implio"
-stoplightId: "cggmqpjer85y5"
+
 ---
 
 ## How do I handle item revisions in Implio
@@ -25,7 +25,7 @@ You could then choose to disregard a moderation decision if the `taskId` doesn't
 
 ### Keeping track of revisions with customerSpecific ids
 
-Beyond the standard properties that Implio accepts through its API, you can also provide additional data which you may have through [customerSpecific properties](/api/#customer-specific). This information will also be returned to you when you get the moderation decisions back from Implio.
+Beyond the standard properties that Implio accepts through its API, you can also provide additional data which you may have through [customerSpecific properties](/api/#models/customerSpecific). This information will also be returned to you when you get the moderation decisions back from Implio.
 
 That way you may use an id that you already have in your system to identify the revision of an item. You can use this id in the response payload to identify which revision of the item a moderation decision affects.
 

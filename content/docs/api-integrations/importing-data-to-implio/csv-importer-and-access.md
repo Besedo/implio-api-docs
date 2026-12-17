@@ -1,6 +1,6 @@
 ---
 title: "CSV importer and access"
-stoplightId: "lmlaaf31zba9c"
+
 ---
 
 # What-is-the-CSV-importer-and-how-to-access-it

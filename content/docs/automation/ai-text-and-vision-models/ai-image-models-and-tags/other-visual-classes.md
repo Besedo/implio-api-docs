@@ -1,6 +1,6 @@
 ---
 title: "Other Visual Classes"
-stoplightId: "ln718gosw397v"
+
 ---
 
 # Other Visual Classes

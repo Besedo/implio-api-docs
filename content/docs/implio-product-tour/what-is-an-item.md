@@ -1,6 +1,6 @@
 ---
 title: "What is an item"
-stoplightId: "6rrcfhqwp745t"
+
 ---
 
 ## What is an Item?

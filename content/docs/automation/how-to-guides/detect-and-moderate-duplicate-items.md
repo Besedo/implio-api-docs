@@ -1,6 +1,6 @@
 ---
 title: "Detect and moderate duplicate items"
-stoplightId: "ffle5wxfl0ay8"
+
 ---
 
 ## How to detect and moderate duplicate items

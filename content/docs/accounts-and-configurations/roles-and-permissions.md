@@ -1,6 +1,6 @@
 ---
 title: "Roles and permissions"
-stoplightId: "oiwhteuj9v7em"
+
 ---
 
 ## How do roles and permissions work

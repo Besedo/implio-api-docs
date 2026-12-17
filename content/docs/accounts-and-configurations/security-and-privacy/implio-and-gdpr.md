@@ -1,6 +1,6 @@
 ---
 title: "Implio and GDPR"
-stoplightId: "apt4mpl7gz3uw"
+
 ---
 
 ## How does Implio comply with GDPR

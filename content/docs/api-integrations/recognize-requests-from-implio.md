@@ -1,6 +1,6 @@
 ---
 title: "Recognize requests from Implio"
-stoplightId: "tzh5bn2a1z1fm"
+
 ---
 
 ## How to recognize requests from Implio

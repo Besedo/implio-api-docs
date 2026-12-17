@@ -1,6 +1,6 @@
 ---
 title: "Automation capabilities of Implio"
-stoplightId: "xoygzb0a4to2s"
+
 ---
 
 ## What are the automation capabilities of Implio

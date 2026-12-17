@@ -1,6 +1,6 @@
 ---
 title: "API Error Codes"
-stoplightId: "hfgsnwpspzjfn"
+
 ---
 
 Error Codes

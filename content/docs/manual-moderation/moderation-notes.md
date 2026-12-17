@@ -1,6 +1,6 @@
 ---
 title: "Moderation notes"
-stoplightId: "gi96v1ds1sbe3"
+
 ---
 
 ## Moderation notes

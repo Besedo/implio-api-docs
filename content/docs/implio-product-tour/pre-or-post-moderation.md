@@ -1,6 +1,6 @@
 ---
 title: "Pre or post moderation"
-stoplightId: "6pf7fx4v34g61"
+
 ---
 
 ## How to decide between pre and post moderation

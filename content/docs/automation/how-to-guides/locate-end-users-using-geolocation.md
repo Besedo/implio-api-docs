@@ -1,6 +1,6 @@
 ---
 title: "Locate end users using geolocation"
-stoplightId: "kjhbxou7rzoyx"
+
 ---
 
 ## How-to-locate-end-users-using-geolocation

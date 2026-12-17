@@ -1,6 +1,6 @@
 ---
 title: "Data receive from API"
-stoplightId: "ac3iz1iuogjdu"
+
 ---
 
 ## What data do I receive from the API

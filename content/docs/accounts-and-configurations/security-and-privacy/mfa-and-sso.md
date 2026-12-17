@@ -1,6 +1,6 @@
 ---
 title: "MFA and SSO"
-stoplightId: "vhlodgrzydbn6"
+
 ---
 
 # MFA and SSO

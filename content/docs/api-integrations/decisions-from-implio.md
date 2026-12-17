@@ -1,6 +1,6 @@
 ---
 title: "Decisions from Implio"
-stoplightId: "01fgj52czz097"
+
 ---
 
 ## How to receive decisions from Implio
@@ -29,7 +29,7 @@ Using this way of getting results means that in your system you need ensure that
 
 Note that you can only provide a timestamp which isn't more than 500 hours back in the past and that we always return batches of 1000 items at a time.
 
-Read more about our [API resources](/api/#get-ads)
+Read more about our [API resources](/api/#tag/ads/GET/v1/ads)
 
 ## What-are-the-decisions-Implio-provide
 

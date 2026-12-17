@@ -1,6 +1,6 @@
 ---
 title: "Text and Image vision in BLANG"
-stoplightId: "oxi2z63rbinol"
+
 ---
 
 ## AI features (Text Vision & Image Vision)

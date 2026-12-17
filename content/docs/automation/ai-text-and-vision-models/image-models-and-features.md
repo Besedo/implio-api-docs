@@ -1,6 +1,6 @@
 ---
 title: "Image models and features"
-stoplightId: "si9gj5f89qj7f"
+
 ---
 
 ## Image Vision (AI) models and features
