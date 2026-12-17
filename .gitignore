@@ -1,0 +1,6 @@
+/public/
+/resources/
+/hugo
+/hugo.tar.gz
+/static/openapi/
+.hugo_build.lock

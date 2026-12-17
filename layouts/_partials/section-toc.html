@@ -1,0 +1,10 @@
+<ul class="section-toc-list">
+  {{- range .pages }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      {{- if and .IsSection .Pages }}
+        {{- partial "section-toc.html" (dict "pages" .Pages) }}
+      {{- end }}
+    </li>
+  {{- end }}
+</ul>

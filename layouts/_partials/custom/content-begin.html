@@ -1,0 +1,6 @@
+{{- if and (eq .Kind "section") (eq (trim .RawContent " \t\r\n") "") }}
+  <nav class="section-toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    {{- partial "section-toc.html" (dict "pages" .Pages) }}
+  </nav>
+{{- end }}

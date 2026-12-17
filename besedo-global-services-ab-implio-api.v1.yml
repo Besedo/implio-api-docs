@@ -1,0 +1,1235 @@
+openapi: 3.1.0
+x-stoplight:
+  id: 7wi2c04qkxv7l
+info:
+  title: Implio API
+  summary: Moderate items Implio API
+  version: 1.0.0
+  description: "\nImplio is a tool that allows you to run your user generated content through a set of rules in order to automatically remove things that are against your rules and policies or escalate it for manual review.\n\nImplio has a manual moderation interface where moderators can handle the more complex content.\n\n## Getting started with Implio is easy \U0001F680\n1. Create an account\n2. Create Your Lists or Utilize the premade ones that comes with the tool\n3. Create Your Rules or Utilize the premade ones that comes with the tool\n4. Integrate with our simple API. Go to **Settings** ⚙️ > **API Integration** and copy your API key!\n\nYou should now have familiarized yourself with Implio. \n\nbut if you get stuck you can always refer back to the other articles here in the knowledge base or contact us directly for help \U0001F4AC"
+  contact:
+    url: 'https://besedo.com/contact-us/'
+    name: Besedo
+  license:
+    name: Besedo copyright 2015-2022
+    url: 'https://besedo.com'
+servers:
+  - url: 'https://api.implio.com'
+tags:
+  - name: ads
+    description: Former name of the item
+  - name: health
+    description: Service health status
+  - name: automation
+    description: |-
+      Resources used by your automation rules.
+
+      A list is a named set of entries (words, expressions, image fingerprints...) that your rules reference with `@list_name`.
+paths:
+  /v1/ads:
+    post:
+      tags:
+        - ads
+      summary: Allows a batch of ads to be submitted to Implio for moderation or update request.
+      operationId: post-v1-ads
+      responses:
+        '202':
+          $ref: '#/components/responses/API-response'
+        '400':
+          description: 'Bad Request. Happen when invalid content is sent ( invalid json, bad HTTP headers... )'
+        '401':
+          description: 'Unauthorized. Please check that your API key is valid, and set as a value of `X-Api-Key` HTTP header '
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          description: Internal Server Error. Please retry your request.
+        '502':
+          description: Bad Gateway. Please retry your request.
+      description: |
+        Allows a batch of ads to be submitted to Implio.
+
+        Two types of requests can be made. They are formatted almost identically, but serve a different purpose:
+
+        - **Moderation requests**: used for sending ads for moderation
+        - **Update requests**: used for sending ads for storage or update
+
+        ## Moderation request
+        Send in a batch of ads for moderation.
+
+        The request body is expressed in JSON. The root is an array of objects representing a batch of ads, each array object representing an ad. See Ad format for a complete description of the format.
+
+        ```
+         [{id:22, content…},{id:23, content…}]
+        ```
+
+        The JSON payload is first validated to ensure it follows the ad structure and satisfies field constraints, and if all OK, accepted for moderation (HTTP 202).
+
+        The maximum number of ads per batch is set to 100, and the maximum payload size is set to 256 KB (kilobytes). If the payload exceeds this size, an HTTP 413 status code (Request Entity Too Large) is returned.
+
+        ## Update request
+        Send in a batch of ads for storage or update in Implio, without moderating them. Ads that already exist in Implio under the same id will be updated, whereas new ones will simply be stored.
+
+        _Update requests_ are useful for keeping Implio in sync with any changes made to your ads (updated attributes) or their moderation (updated decisions) outside of Implio, or for importing historical data as you migrate to Implio.
+
+        _Update requests_ are formatted like Moderation requests, except that they require an additional result object for each ad in the batch. This object contains the moderation outcome and optional id of the actor (person or automated agent) who took the decision — see Ad format for more information.
+
+        **Important**: all fields/attributes of your ad must be present, even if their values haven’t changed since a previously-submitted version of the ad.
+
+        _Unlike Moderation requests, Update requests will not trigger any call to the webhook nor cause any change when polling GET /ads._
+      parameters:
+        - schema:
+            type: string
+          in: header
+          name: Content-Type
+          description: application/json
+          required: true
+        - schema:
+            type: string
+          in: header
+          name: X-Api-Key
+          description: 'API key for your Implio team.  You can find this value in the API Integration settings of your Implio team, when logged in as a team administrator.'
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - minItems: 1
+                  maxItems: 100
+                  description: Adding document to Implio for moderation
+                  items:
+                    $ref: '#/components/schemas/ad'
+                  type: array
+                - minItems: 1
+                  maxItems: 100
+                  description: Updating document decision from Implio without TaskID
+                  items:
+                    $ref: '#/components/schemas/updateWithoutTaskID'
+                  type: array
+            examples:
+              moderation-request:
+                summary: example of moderation request item
+                value:
+                  - id: "dsfkeong29473DZID"
+                    customerSpecific: {}
+                    content:
+                      title: "title example"
+                      body: "body example"
+                      url: 'http://example.com/ad'
+                      price:
+                        amount: 299.99
+                        currency: USD
+                      type:
+                        id: '35'
+                        name: For Rent
+                      category:
+                        id: '23'
+                        name: Cars
+                      images:
+                        - src: 'http://example.org/image1.jpeg'
+                      status: published
+                      createdAt: '2020-12-22T09:30:00.000Z'
+                      publishedAt: '2020-12-22T19:30:00.000Z'
+                      customerSpecific: {}
+                      languageExpected: fr
+                      videos:
+                        - src: 'http://example.com/video-1.mp4'
+                    user:
+                      id: "user-42"
+                      name: "HAL"
+                      agent: Mozilla/5.0 (Windows NT 6.1; Win64; x64; rv:47.0) Gecko/20100101 Firefox/47.0
+                      phoneNumbers:
+                        - "01202843948394"
+                      emailAddresses:
+                        - "me@mail.example.com"
+                      customerSpecific: {}
+                    location:
+                      city: "city"
+                      postalCode: "string"
+                      region: "string"
+                      countryCode: "FR"
+                      ipAddress: "8.8.8.8"
+                      customerSpecific: {}
+              update-request:
+                summary: update request example      
+                value:
+                  - id: "dsfkeong29473DZID"
+                    content:
+                      body: "Another body"
+                      title: "some other title"
+                    result:
+                      outcome: refused
+                      actorId: sdas@besedo.com     
+        description: |-
+          Batch of ads were accepted. That doesn´t mean that all ads were valid though, as you can see, the object contains 2 lists : 
+          - one with the accepted ads, containing the id and the corresponding taskId for future updatesor retrieviale
+          - one with rejected ads, containing informations about the reason of rejection
+    get:
+      summary: Retrieve moderation ads results
+      operationId: get-v1-ads
+      tags:
+        - ads
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                description: 'Retrieve moderation result and matching filters with an additional pooling info when timestamp parameter is used to browse'
+                type: object
+                properties:
+                  pollingInfo:
+                    type: object
+                    required:
+                      - newTimestamp
+                      - newerAdsExist
+                    properties:
+                      newTimestamp:
+                        type: number
+                      newerAdsExist:
+                        type: boolean
+                  ads:
+                    $ref: '#/components/schemas/retrieved-ads'
+                required:
+                  - ads
+              examples:
+                example-1:
+                  value:
+                    pollingInfo:
+                      newTimestamp: 1662452817080
+                      newerAdsExist: true
+                    ads:
+                      - items:
+                        - id: "92d0a7a1-33b1-48c5-ae36-5269e2430c3a"
+                          batchId: "5ecc700d-a573-4621-977f-7aba2d8d5a68"
+                          taskId: "1ff57161-125f-4f59-b01e-3e5b060d1f64"
+                        packedAt: 1662452817080
+                        result:
+                          actorId: "me@corp.com"
+                          outcome: "no decision"
+                          reasons:
+                            - name: 'No decision taken by filters.'
+                          feedback: []
+                          matchingFilters: []
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+      description: |
+        Retrieve ads and their moderation results, after they have been processed in Implio.
+
+        Note that we keep only the last 500 hours of date through this endpoint.
+      parameters:
+        - schema:
+            type: string
+          in: header
+          name: X-Api-Key
+          description: 'API key for your Implio team.  You can find this value in the API Integration settings of your Implio team, when logged in as a team administrator.'
+          required: true
+        - schema:
+            type: integer
+          in: query
+          name: timestamp
+          description: Milliseconds since unix epoch
+        - schema:
+            type: string
+          in: query
+          name: taskIds
+          description: Comma-separated list of task ids
+        - schema:
+            type: boolean
+          in: query
+          name: noAdContent
+          description: Avoid receiving the ad content
+    delete:
+      summary: Delete a batch of ads
+      operationId: delete-v1-ads
+      tags:
+        - ads
+      responses:
+        '202':
+          description: |-
+            Accepted status code is returned if the request is properly formatted. Note that this resource does not check whether ads exist for the specified user id, task id or from/to dates. In case there are none, the same status code is returned.
+            Note that there is no guarantee for how long the deletion job takes to complete, and there is currently no way to be notified of the job’s completion.
+
+            The response body is always empty.
+        '400':
+          description: |-
+            Bad Request
+             status code is returned in any of the following cases:
+
+                mutually-exclusive parameters were supplied, e.g. userId and taskId
+                a parameter was incorrectly formatted, e.g. fromDate or toDate is not in ISO 8601 format
+                time interval between fromDate and toDate is more than 1 day.
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      description: |-
+        Schedule ads for deletion
+
+        The response body is always empty.
+        Note that there is no guarantee on how long the deletion job will take to complete, and there is currently no way to be notified of the job’s completion.
+      parameters:
+        - schema:
+            type: string
+          in: header
+          name: X-Api-Key
+          description: 'API key for your Implio team.  You can find this value in the API Integration settings of your Implio team, when logged in as a team administrator.'
+          required: true
+        - schema:
+            type: string
+          in: query
+          name: userId
+          description: delete all ads with the specified user id.
+        - schema:
+            type: string
+          in: query
+          name: taskId
+          description: 'delete a unique ad corresponding to the specified task id. If the corresponding ad is still being processed (for instance pending manual moderation), this will have the effect of canceling the moderation task. See POST /ads section and How can I identify an item via the API (https://help.besedo.com/api-integration/how-can-i-identify-an-item-via-the-api-) article for more information about task identifiers.'
+        - schema:
+            type: string
+          in: query
+          name: fromDate
+          description: 'delete all ads that were sent to Implio between the specified from and to dates, expressed using ISO 8601 ‘s combined date and time representation in UTC timezone (https://besedo.com/api-documentation/#date-time-representation), e.g. 2020-12-22T09:30Z. See Date/time representation section for more information. Both query parameters must be present, and the maximum supported time interval between from and to dates is 1 day. For deleting ads over a longer period of time, multiple deleting requests must be made, for each of the corresponding days.'
+        - schema:
+            type: string
+          in: query
+          name: toDate
+          description: 'delete all ads that were sent to Implio between the specified from and to dates, expressed using ISO 8601 ‘s combined date and time representation in UTC timezone (https://besedo.com/api-documentation/#date-time-representation), e.g. 2020-12-22T09:30Z. See Date/time representation section for more information. Both query parameters must be present, and the maximum supported time interval between from and to dates is 1 day. For deleting ads over a longer period of time, multiple deleting requests must be made, for each of the corresponding days.'
+  /v1/automation/lists:
+    get:
+      summary: Get the rules text or image lists configured for the automation process
+      operationId: get-v1-automation-lists
+      tags:
+        - automation
+      description: |-
+        Return the metadata of all your team's rules lists configured for the automation process. This will not include the actual entries.
+      parameters:
+        - schema:
+            type: string
+          in: header
+          name: X-Api-Key
+          description: 'API key for your Implio team.  You can find this value in the API Integration settings of your Implio team, when logged in as a team administrator.'
+          required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/listMetadata'
+              example:
+                - name: forbidden_words
+                  description: Words refused in titles
+                  kind: MIXED
+                  createdBy: admin@your-company.com
+                  createdTime: '2026-01-05T10:00:00.000Z'
+                  lastModifiedBy: admin@your-company.com
+                  lastModifiedTime: '2026-10-12T09:30:00.123Z'
+                - name: known_scammers
+                  kind: PHASH
+                  createdBy: admin@your-company.com
+                  createdTime: '2026-02-01T08:00:00.000Z'
+                  lastModifiedBy: moderator@your-company.com
+                  lastModifiedTime: '2026-09-01T14:02:11.004Z'
+        '401':
+          description: Unauthorized
+        '403':
+          description: 'Forbidden: the API key is unknown.'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          description: Internal Server Error
+  /v1/automation/lists/exports:
+    post:
+      summary: Start exporting the requested rules text or image lists configured for the automation process
+      operationId: post-v1-automation-lists-exports
+      tags:
+        - automation
+      description: |-
+        Start exporting the requested lists of your team to a JSON file. The export runs in background: poll `GET /v1/automation/lists/exports/{exportId}` until its status is `DONE` to get the download link.
+
+        Without body, all the lists are exported. The `Content-Type: application/json` header is required, even without body.
+
+        A team can only have one export in progress at a time (see the 409 response).
+
+        Every valid request counts against your export quota, whether it starts an export or not.
+      parameters:
+        - schema:
+            type: string
+          in: header
+          name: X-Api-Key
+          description: 'API key for your Implio team.  You can find this value in the API Integration settings of your Implio team, when logged in as a team administrator.'
+          required: true
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                names:
+                  type: array
+                  description: 'Names of the lists to export. All lists are exported if `names` is absent or empty. Unknown names are ignored.'
+                  items:
+                    type: string
+                    pattern: '^[A-Za-z0-9_]+$'
+                    description: 'A list name: letters, digits and underscores only.'
+            examples:
+              some-lists:
+                value:
+                  names:
+                    - forbidden_words
+                    - known_scammers
+              all-lists:
+                value: {}
+      responses:
+        '202':
+          description: 'The export has started.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  exportId:
+                    type: string
+                    description: 'Identifier of the export, to use with `GET /v1/automation/lists/exports/{exportId}`'
+                required:
+                  - exportId
+              example:
+                exportId: 0b6f5b3e-8a4c-4d3e-9f57-2f1c6d1e0a11
+        '400':
+          description: 'Invalid content'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                  message:
+                    type: string
+              example:
+                code: Bad Request
+                message: 'Field "names" must be an array of list names, made of letters, digits and underscores.'
+        '401':
+          description: Unauthorized
+        '403':
+          description: 'Forbidden: the API key is unknown.'
+        '404':
+          description: 'No list to export: your team has no list, or none matches the requested names.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                  message:
+                    type: string
+              example:
+                code: Not Found
+                message: 'No list to export: your team has no list, or none matches the requested names.'
+        '409':
+          description: 'An export is already in progress for your team: no new export is started.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                  message:
+                    type: string
+                  exportId:
+                    type: string
+                    description: 'Identifier of the export in progress, to use with `GET /v1/automation/lists/exports/{exportId}`'
+                required:
+                  - exportId
+              example:
+                code: Conflict
+                message: 'An export is already in progress for your team: use its exportId with GET /v1/automation/lists/exports/{exportId}.'
+                exportId: 0b6f5b3e-8a4c-4d3e-9f57-2f1c6d1e0a11
+        '415':
+          description: 'Unsupported Media Type: the Content-Type application/json header is missing.'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          description: Internal Server Error
+  '/v1/automation/lists/exports/{exportId}':
+    get:
+      summary: Get a list export
+      operationId: get-v1-automation-lists-exports-exportId
+      tags:
+        - automation
+      description: |-
+        Report the status of the export identified by `exportId`. Once the status is `DONE`, the response contains `url`, an expiring link to download the JSON export file, whose content is described by the `listExportFile` schema.
+
+        The export link is valid for a limited time (1 hour). To refresh the link, call this endpoint again. An export can be refreshed for up to 7 days.
+      parameters:
+        - schema:
+            type: string
+          in: header
+          name: X-Api-Key
+          description: 'API key for your Implio team.  You can find this value in the API Integration settings of your Implio team, when logged in as a team administrator.'
+          required: true
+        - schema:
+            type: string
+          in: path
+          name: exportId
+          required: true
+          description: Identifier returned when starting the export
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listExport'
+        '401':
+          description: Unauthorized
+        '403':
+          description: 'Forbidden: the API key is unknown.'
+        '404':
+          description: No export found with this identifier.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                  message:
+                    type: string
+              example:
+                code: Not Found
+                message: No export found with identifier 0b6f5b3e-8a4c-4d3e-9f57-2f1c6d1e0a11.
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          description: Internal Server Error
+  /v1/health:
+    get:
+      summary: Health
+      tags:
+        - health
+      operationId: v1-health
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                description: ''
+                type: object
+                properties:
+                  status:
+                    type: string
+                    minLength: 1
+                required:
+                  - status
+              examples:
+                success:
+                  value:
+                    status: alive
+      description: |
+        A check to make sure that the service is up and is accepting calls.
+components:
+  schemas:
+    listExport:
+      type: object
+      properties:
+        exportId:
+          type: string
+        status:
+          type: string
+          enum:
+            - PENDING
+            - DONE
+            - FAILED
+          description: 'A FAILED export has to be started again.'
+        createdTime:
+          type: string
+          format: date-time
+        completedTime:
+          type: string
+          format: date-time
+          description: Present once the export is DONE or FAILED
+        url:
+          type: string
+          description: 'Expiring download link to the export file. Present only when the status is DONE.'
+      required:
+        - exportId
+        - status
+        - createdTime
+    listMetadata:
+      description: 'A list, without its entries.'
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        kind:
+          type: string
+          description: 'Type of the list in Implio.'
+          enum:
+            - MIXED
+            - CONFUSABLE
+            - PHASH
+        createdBy:
+          type: string
+        createdTime:
+          type: string
+          format: date-time
+        lastModifiedBy:
+          type: string
+        lastModifiedTime:
+          type: string
+          format: date-time
+      required:
+        - name
+        - kind
+        - createdBy
+        - createdTime
+        - lastModifiedBy
+        - lastModifiedTime
+    listExportFile:
+      description: 'Content of the file downloaded from the `url` of a DONE export, not a response of this API. Fields without value are omitted. The lists are under the `lists` field. A requested list missing from it doesn''t or no longer exists.'
+      type: object
+      properties:
+        lists:
+          type: array
+          description: The exported lists
+          items:
+            $ref: '#/components/schemas/exportedList'
+      required:
+        - lists
+      example:
+        lists:
+          - name: forbidden_words
+            description: Words refused in titles
+            kind: MIXED
+            createdBy: admin@your-company.com
+            createdTime: '2026-01-05T10:00:00.000Z'
+            lastModifiedBy: admin@your-company.com
+            lastModifiedTime: '2026-10-12T09:30:00.123Z'
+            items:
+              - entry: scam
+                comment: Seen in fraud reports
+              - entry: free money
+    exportedList:
+      description: 'An exported list, with its entries.'
+      allOf:
+        - $ref: '#/components/schemas/listMetadata'
+        - type: object
+          properties:
+            items:
+              type: array
+              items:
+                type: object
+                properties:
+                  entry:
+                    type: string
+                    description: 'A word, an expression, a regular expression, or a hexadecimal perceptual hash of an image. A perceptual hash is a fingerprint of an image, used by your rules to recognize known images even when they are resized or recompressed.'
+                  comment:
+                    type: string
+                required:
+                  - entry
+          required:
+            - items
+    ad:
+      description: Content sent to Implio for content moderation
+      type: object
+      title: ''
+      x-examples:
+        example-1:
+          value:
+            id: "dsfkeong29473DZID"
+            customerSpecific: {}
+            content:
+              title: "title example"
+              body: "body example"
+              url: 'http://example.com/ad'
+              price:
+                amount: 299.99
+                currency: USD
+              type:
+                id: '35'
+                name: For Rent
+              category:
+                id: '23'
+                name: Cars
+              images:
+                - src: 'http://example.org/image1.jpeg'
+              status: published
+              createdAt: '2020-12-22T09:30:00.000Z'
+              publishedAt: '2020-12-22T19:30:00.000Z'
+              customerSpecific: {}
+              languageExpected: fr
+              videos:
+                - src: 'http://example.com/video-1.mp4'
+            user:
+              id: "user-42"
+              name: "HAL"
+              phoneNumbers:
+                - "01202843948394"
+              emailAddresses:
+                - "me@mail.example.com"
+              customerSpecific: {}
+            location:
+              city: "city"
+              postalCode: "string"
+              region: "string"
+              countryCode: "FR"
+              ipAddress: "8.8.8.8"
+              customerSpecific: {}
+      properties:
+        id:
+          type: string
+          minLength: 1
+        customerSpecific:
+          $ref: '#/components/schemas/customerSpecific'
+        content:
+          type: object
+          properties:
+            title:
+              type: string
+              minLength: 1
+              description: |-
+                Title of your ad.
+
+                May contain up to 500 characters.
+              maxLength: 500
+            body:
+              type: string
+              minLength: 1
+              description: |-
+                Body of your ad.
+
+                May contain up to 20,000 characters.
+              maxLength: 20000
+            url:
+              type: string
+              minLength: 1
+              description: |-
+                URL to the ad on your site.
+
+                If present, Implio will display the link in its user interface, allowing you to quickly jump to the ad on your site.
+              example: 'http://example.com/ad'
+            price:
+              type: object
+              description: 'Price associated with the ad,'
+              properties:
+                amount:
+                  type: number
+                  description: The price listed in the ad
+                  example: 299.99
+                currency:
+                  type: string
+                  minLength: 1
+                  description: ISO 4217 Currency Code.
+                  example: USD
+              required:
+                - amount
+                - currency
+            type:
+              type: object
+              description: |-
+                Describes the type of an ad on your site. This could for instance be “For sale” or “For rent”.
+
+                The type object is optional, but if present, it needs to include both the id and name properties.
+              properties:
+                id:
+                  type: string
+                  minLength: 1
+                  description: id of the type in your system
+                  example: '35'
+                name:
+                  type: string
+                  minLength: 1
+                  description: Display name of the type e.g “For sale”
+                  example: For Rent
+              required:
+                - id
+                - name
+            category:
+              type: object
+              description: |-
+                Describes the category of an ad on your site. This could for instance be “Cars” or “Electronics”.
+
+                The category object is optional, but if present, it needs to include both the id and name properties.
+              properties:
+                id:
+                  type: string
+                  minLength: 1
+                  example: '23'
+                  description: id of the category in your system
+                name:
+                  type: string
+                  minLength: 1
+                  description: Display name of the category
+                  example: Cars
+              required:
+                - id
+                - name
+            images:
+              type: array
+              uniqueItems: true
+              minItems: 0
+              maxItems: 80
+              description: |-
+                Contains images associated with your ad.
+
+                The images array is optional and may contain up to 80 images. Each object in the array must contain a single property named src.
+
+                Images will be fetched by Implio from their specified location only once, then stored and subsequently served directly by Implio.
+
+                This means you are free to remove images from your servers once the ad has been sent to Implio. You just need to allow sufficient time for Implio to download images from your servers.
+              items:
+                type: object
+                properties:
+                  src:
+                    type: string
+                    minLength: 1
+                    example: 'http://example.org/image1.jpeg'
+                    description: Url to public image
+                required:
+                  - src
+            status:
+              type: string
+              minLength: 1
+              description: Status of the ad in your system
+              example: published
+            publishedAt:
+              type: string
+              minLength: 1
+              example: '2020-12-22T19:30:00.000Z'
+              description: |-
+                ISO 8601 Date when ad was last updated by user or admin on your site.
+
+                Important: setting this field will allow Implio to know which version of an ad is the latest, in case multiple versions get sent.
+            createdAt:
+              type: string
+              minLength: 1
+              description: ISO 8601 Date when ad was created in your system.
+              example: '2020-12-22T09:30:00.000Z'
+            customerSpecific:
+              $ref: '#/components/schemas/customerSpecific'
+            languageExpected:
+              type: string
+              description: |-
+                ISO 639-1 code of the language in which the ad is expected to be written.
+
+                If present, this value will be taken into consideration when the language is automatically detected by Implio, making the language prediction more reliable.
+              example: fr
+            videos:
+              type: array
+              maxItems: 5
+              minItems: 0
+              uniqueItems: true
+              description: |-
+                The videos array is optional and may contain up to 5 videos. Each object in the array must contain a single property named src.
+
+                Unlike images, videos are not stored in Implio. They are served from their specified location every time they are displayed in the user interface.
+              items:
+                type: object
+                properties:
+                  src:
+                    type: string
+                    description: Url to public video
+                    example: 'http://example.com/video-1.mp4'
+                required:
+                  - src
+        user:
+          type: object
+          description: |
+            Contains information about the end user who generated the ad on your site.
+
+            While the **user** object is optional, it is strongly recommended to include information about the user.
+          properties:
+            id:
+              type: string
+              minLength: 1
+              description: Id of user in your system
+            name:
+              type: string
+              minLength: 1
+              description: Display name of the user in your system
+            agent:
+              type: string
+              minLength: 1
+              description: User agent (https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/User-Agent) of the user in your system
+              example: Mozilla/5.0 (Windows NT 6.1; Win64; x64; rv:47.0) Gecko/20100101 Firefox/47.0
+            phoneNumbers:
+              type: array
+              description: Array of phone numbers
+              items:
+                type: string
+            emailAddresses:
+              type: array
+              description: Array of email addresses
+              items:
+                type: string
+            customerSpecific:
+              $ref: '#/components/schemas/customerSpecific'
+        location:
+          type: object
+          properties:
+            city:
+              type: string
+              minLength: 1
+              description: City
+            postalCode:
+              type: string
+              minLength: 1
+              description: Postal (zip) code
+            region:
+              type: string
+              minLength: 1
+              description: Region
+            countryCode:
+              type: string
+              minLength: 1
+              description: Two-letter country code (ISO 3166)
+            ipAddress:
+              type: string
+              minLength: 1
+              description: "\tIP address of the user posting the ad.\n\nIf a value is found, an attempt to resolve a geolocation from this IP address will be made."
+            customerSpecific:
+              $ref: '#/components/schemas/customerSpecific'
+      required:
+        - id
+    customerSpecific:
+      title: customerSpecific
+      type: object
+      x-examples:
+        example:
+          engine: combustion
+          transmission: automatic
+          mileage: 14100
+          professionalSeller: true
+      description: |-
+        Each section (root, content, user, location) has a predefined set of properties that you can use to send in data. Your fields should be mapped onto these whenever possible.
+
+        When there is no possible mapping for a property of your site, you can add custom fields under the `customerSpecific` object.
+
+        This object is supported in all sections, and allows you to include any number of custom fields that you would like Implio to display or make it use of via automation rules.
+        Each custom field should be placed under the section that is best suited, for instance under the user section for the field corresponds to a user attribute. Note that the section will control where the field appears in the user interface.
+
+        Custom fields are specified as **JSON key/value pairs**, see example below.
+
+        **Keys must start with a letter**. Subsequent characters can only be letters or digits (0-9). They are case sensitive.
+    updateWithoutTaskID:
+      description: ''
+      type: object
+      x-examples:
+        example-1:
+          id: '4015010596'
+          result:
+            outcome: refused
+            actorId: sdas@besedo.com
+      properties:
+        allof:
+          $ref: '#/components/schemas/ad'
+        result:
+          type: object
+          required:
+            - outcome
+          properties:
+            outcome:
+              type: string
+              minLength: 1
+              enum:
+                - approved
+                - refused
+            actorId:
+              type: string
+              minLength: 1
+      required:
+        - id
+        - result
+    retrieved-moderation-result:
+      description: 'retrieved moderation result is the outcome, reasons and feedback of a decision'
+      type: object
+      properties:
+        actorId:
+          type: string
+          description: 'actorId contains the identifier of the actor who made the decision.'
+          minLength: 1
+        outcome:
+          type: string
+          description: 'outcome is the moderation decision: “approved” (the ad can be published on the site), “refused” (the ad should not be published on the site) or “no decision” (no decision could be made, the ad should be further examined to determine whether it should published).'
+          enum:
+            - approuved
+            - refused
+            - no decision
+          minLength: 1
+        reasons:
+          type: array
+          minLength: 1
+          description: 'this array contains the reason(s) why the ad was refused. It is only present when outcome is “refused”.'
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                minLength: 1
+              name:
+                type: string
+                minLength: 1
+            required:
+              - name
+        feedback:
+          type: array
+          description: ' an array containing optional feedback, allowing for instructions on what to fix or improve to be given to the end user.'
+          uniqueItems: true
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                minLength: 1
+              name:
+                type: string
+                minLength: 1
+            required:
+              - id
+              - name
+        matchingFilters:
+            $ref: '#/components/schemas/retrieved-moderation-filters'
+      required:
+        - actorId
+        - outcome
+        - reasons
+        - feedback
+        - matchingFilters
+    retrieved-moderation-filters:
+      description: 'retrieved moderation filters '
+      type: array
+      uniqueItems: true
+      items:
+        type: object
+        properties:
+          id:
+            type: string
+            description: 'id is the unique identifier of the filter.'
+            minLength: 1
+          name:
+            type: string
+            description: 'name is the name of the filter as it appears in Implio.'
+            minLength: 1
+          vote:
+            type: string
+            description: 'vote is the action associated with the filter, as it appears in Implio.'
+            minLength: 1
+          wordHighlighting:
+            type: array
+            description: ' an optional array containing the specifics about the text parts that were matched by the filter.'
+            uniqueItems: true
+            minItems: 1
+            items:
+              type: object
+              properties:
+                variableName:
+                  type: string
+                  minLength: 1
+                words:
+                  type: array
+                  uniqueItems: true
+                  minItems: 1
+                  items:
+                    type: object
+                    properties:
+                      word:
+                        type: string
+                        minLength: 1
+                      regex:
+                        type: string
+                        minLength: 1
+                    required:
+                      - word
+                      - regex
+              required:
+                - variableName
+          notice:
+            type: object
+            description: 'an optional object containing the name and severity of the notice associated with the rule. Only present if a notice for the rule has been defined in Implio.'
+            properties:
+              text:
+                type: string
+                minLength: 1
+              severity:
+                type: string
+                minLength: 1
+            required:
+              - text
+              - severity
+        required:
+          - id
+          - name
+          - vote
+    retrieved-ads:
+      description: 'retrieved ads with result and matching filters'
+      type: array
+      uniqueItems: true
+      minItems: 1
+      items:
+        type: object
+        properties:
+          packedAt:
+            type: number
+          ad:
+            description: 'A retrieve ad is an ad augmented with a taskId and a batchId,\n Note that the content of the ad can be skipped with the `noAdContent` parameter'
+            type: object
+            properties:
+              allof:
+                $ref: '#/components/schemas/ad'
+              batchId:
+                type: string
+                minLength: 1
+              taskId:
+                type: string
+                minLength: 1
+            required:
+              - id
+              - batchId
+              - taskId
+          result:
+            $ref: '#/components/schemas/retrieved-moderation-result'
+        required:
+          - packedAt
+          - result
+  responses:
+    API-response:
+      description: Example response
+      content:
+        application/json:
+          examples:
+            example-accepted:
+              value:
+                batchId: 0c4ee832-4ce8-45cb-8e63-74d9dee03b17
+                accepted:
+                  - id: 'string'
+                    taskId: d6a8e548-fa37-4cbd-9464-f6787bfd9982
+                rejected: []
+            example-rejected:
+              value:
+                batchId: 0c4ee832-4ce8-45cb-8e63-74d9dee03b17
+                accepted: []
+                rejected:
+                  - originalAd:
+                      content:
+                        customerSpecific: {}
+                        title: A good ad
+                        body: a very very good ad
+                      customerSpecific: {}
+                    reason: 'Validation failed, please use ?verboseErrors=1 for detailed information'
+                    errors:
+                      - message: 'Missing required property: id'
+                        params:
+                          key: id
+                        code: 400
+                        dataPath: ''
+                        schemaPath: /required/0
+          schema:
+            description: ''
+            type: object
+            properties:
+              batchId:
+                type: string
+                minLength: 1
+              accepted:
+                type: array
+                uniqueItems: true
+                minItems: 0
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      minLength: 1
+                    taskId:
+                      type: string
+                      minLength: 1
+                  required:
+                    - id
+                    - taskId
+              rejected:
+                type: array
+                uniqueItems: true
+                minItems: 0
+                items:
+                  type: object
+                  properties:
+                    originalAd:
+                      type: object
+                      description: Original document sent to Implio
+                    reason:
+                      type: string
+                      minLength: 1
+                      description: reason of rejection of the document
+                    errors:
+                      type: array
+                      uniqueItems: true
+                      minItems: 1
+                      description: 'list of errors explaining the reason of rejection. The content of the error depends '
+                      items:
+                        type: object
+                        properties:
+                          message:
+                            type: string
+                            minLength: 1
+                          params:
+                            type: object
+                            required:
+                              - key
+                            properties:
+                              key:
+                                type: string
+                                minLength: 1
+                          code:
+                            type: number
+                          dataPath:
+                            type: string
+                          schemaPath:
+                            type: string
+                            minLength: 1
+                        required:
+                          - message
+                          - params
+                          - code
+                          - dataPath
+                          - schemaPath
+                  required:
+                    - originalAd
+                    - reason
+                    - errors
+            required:
+              - batchId
+              - accepted
+              - rejected
+    TooManyRequests:
+      description: |-
+        You receive this error when you get throttled by the API. Please wait before sending other requests.
+        If you have exceeded your quotas, please contact us.
+      content:
+        application/json:
+          schema:
+            description: ''
+            type: object
+            x-examples:
+              example-1:
+                code: TooManyRequests
+                message: Too many requests from client "8bfe085d-3921-4d47-af32-5ed59732b6a4" for API "/v1/ads" using method "GET"
+            properties:
+              code:
+                type: string
+                minLength: 1
+              message:
+                type: string
+                minLength: 1
+                description: Detail of the error
+            required:
+              - code
+              - message
